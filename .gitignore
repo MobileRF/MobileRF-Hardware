@@ -1,0 +1,13 @@
+# The working tree also contains private CAD exports, backups and tooling.
+/*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/DIY/
+!/Pro/
+.DS_Store
+__pycache__/
+*.log
+*.bak
+*.tmp
+!/.gitattributes

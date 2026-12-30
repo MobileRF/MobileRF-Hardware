@@ -1,0 +1,1 @@
+PASS: SCH and PCB DRC after reopening; 0 ratlines; 67 component references; 224 pads cross-checked with flying probe; 50 top placements; 31 SKUs; 14 bottom test points; no bottom paste. BOM and PnP unchanged. See pad-vias.txt for mask checks.

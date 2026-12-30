@@ -1,0 +1,15 @@
+﻿Point,Net,X,Y,Side
+TP1,USB_5V,19mm,12.3mm,Bottom
+TP2,3V3,15mm,6mm,Bottom
+TP3,3V3_RF,19.6mm,10.06mm,Bottom
+TP4,GND,4mm,17.6mm,Bottom
+TP5,EN,9.5mm,3.4mm,Bottom
+TP6,IO9,11.85mm,13.1mm,Bottom
+TP7,RXD0,6mm,17.6mm,Bottom
+TP8,TXD0,7mm,17.6mm,Bottom
+TP9,RF_SCLK,14mm,9.1mm,Bottom
+TP10,RF_MISO,14mm,10mm,Bottom
+TP11,RF_MOSI,14mm,10.9mm,Bottom
+TP12,RF_CSN,14mm,11.8mm,Bottom
+TP13,RF_TX,6mm,4.4mm,Bottom
+TP14,RF_RX,14mm,7.5mm,Bottom

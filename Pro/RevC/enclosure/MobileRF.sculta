@@ -1,0 +1,67 @@
+units("mm")
+# Rev C: PCB lower face = Z0. XY uses Gerber datum.
+cx=22
+cy=11
+seam=1.1
+keys=[(34,19,0)]
+bolts=[(4,-3,0),(35,-3,0),(4,25,0),(32,25,0)]
+rests=[(1.45,20.5,0),(42,20.5,0),(42,1.5,0),(19.65,1.55,0)]
+def slab(x,y,w,d,a,b)=box(w,d,b-a,at=(x,y,(a+b)/2))
+def rr(x,y,w,d,r,a,b)=slab(x,y,w,d,a,b) | bevel(vertical,r,segs=8)
+def skin(a,b)=rr(cx,cy,59,33.6,4.2,a,b)
+_usb=rr(17.7,24.5,10.35,6.2,0.5,0.29,5.48)
+_plug=rr(17.7,26.1,15,5.25,0.7,-0.38,6.5)
+_cable=slab(39,25.25,3.2,7,0.9,5.28)
+# PETG leaf tips. Use the free state for production, the seated state for fit checks.
+travel=0
+# A 0.8 mm U-slot isolates each 3.2 x 1.6 mm cantilever from the floor.
+def slot(x,y,d) = union([rr(x-2,y-d*5.35,0.8,14.3,0.38,-4,-1.8),rr(x+2,y-d*5.35,0.8,14.3,0.38,-4,-1.8),rr(x,y+d*1.4,4.8,0.8,0.38,-4,-1.8)])
+def boss(x,y)=cyl(0.90,2.54-travel,z0=-2.26,segs=40) | bevel(top_rim,0.24,segs=3) | move(x,y,0)
+def stop(x,y,w,d)=slab(x,y,w,d,-2.24,1.05) | bevel(top_rim,0.24)
+# Bottom: register against board edges, edge bearing pads.
+tray=skin(-3.6,seam)
+ | bevel(bottom_rim,0.42,segs=2)
+ | bevel(top_rim,0.26)
+ | cut(rr(24.5,11,49.64,22.64,0.34,-2,1.8))
+ | cut(rr(-2.3,10,7.1,19,1.2,-2,1.8))
+ | add(cyl(0.93,2.18,z0=-2.18),at=rests)
+ | add(cyl(0.68,2.18,z0=-2.18),at=[(11.29,0.57,0),(1.45,6.3,0)])
+ | add([stop(11.15,22.68,2.5,1.1),stop(24.25,22.68,2.5,1.1),stop(11.15,-0.68,2.5,1.1),stop(24.25,-0.68,2.5,1.1)])
+ | add([stop(-0.71,0.56,1.1,1.48),stop(-0.71,21.44,1.1,1.48),stop(49.71,2,1.1,2.4),stop(49.71,20,1.1,2.4)])
+ | cut([slot(11.35,20.30,1),slot(23.85,20.30,1),slot(29.9,1.80,-1)])
+ | add([boss(11.35,20.30),boss(23.85,20.30),boss(29.9,1.80)])
+ | cut([_usb,_plug])
+ | cut(cyl(1.18,6,z0=-4),at=bolts)
+ | cut(cyl(2.18,2.2,z0=-4),at=bolts)
+ | mat("graphite",color=(0.095,0.135,0.18),roughness=0.48)
+# Front. Hard stops at 1.68, matched to the spring tips.
+_guide=cyl(2.43,5,z0=4)
+_seat=cyl(3.48,4.7,z0=0.98)
+_icon=[rr(-1.55+1.65*i,11,0.93,v,0.435,7.12,8) for (i,v) in [(0,2.6),(1,5.5),(2,8.4),(3,4.6),(4,2.1)]]
+def mark(s,x,y,h)=text3d(s,height=h,depth=0.95) | align("x","center",0) | align("y","center",0) | align_z0(7.14) | move(x,y,0)
+lid=skin(seam,7.6)
+ | bevel(top_rim,0.85,segs=2)
+ | bevel(bottom_rim,0.26)
+ | cut(rr(21.98,11,55.64,23.2,1.25,0.4,5.65))
+ | add(cyl(0.76,4.2,z0=1.68),at=[(11.35,20.30,0),(23.85,20.30,0),(29.9,1.80,0)])
+ | cut(_seat,at=keys)
+ | add(cyl(0.92,4.1,z0=1.8),at=rests)
+ | add(cyl(0.68,4.1,z0=1.8),at=[(11.29,0.57,0)])
+ | cut([_usb,_plug])
+ | cut(cyl(0.86,6.05,z0=0.55),at=bolts)
+ | cut(_guide,at=keys)
+ | add(cyl(1.95,1.42,segs=40,z0=4.45),at=[(15,2.1,0)])
+ | cut(cyl(1.0,4,segs=40,z0=4.12),at=[(15,2.1,0)])
+ | cut(cone(0.95,1.65,0.7,segs=40,z0=7.16),at=[(15,2.1,0)])
+ | cut(cyl(3.17,1.5,z0=7.05),at=keys)
+ | cut(_icon)
+ | cut([rr(41.8+i*1.85,8.85,0.85,5.8+i*0.96,0.4,7.11,8.1) for i in range(4)])
+ | cut(mark("MOBILE",17.9,11,2.8))
+ | cut(mark("RF",28.1,11,2.8))
+ | cut(mark("RST",19.8,2.1,2.1))
+ | cut(mark("BOOT",26.2,19,2.1))
+ | mat("porcelain",color=(0.83,0.89,0.93),roughness=0.46)
+# Retained BOOT key. Resting on the switch at 2.0 mm above the board.
+def key(h)=cyl(3.05,1.24,segs=48,z0=0) | add(cyl(2.1,h-1.15,segs=48,z0=1.15) | bevel(top_rim,0.34,segs=2))
+boot=key(4.8) | move(34,19,3.66) | mat("signal",color=(1,0.32,0.055))
+assert slide_clear(boot,lid,dir=(0,0,-1),dist=0.55,steps=8)

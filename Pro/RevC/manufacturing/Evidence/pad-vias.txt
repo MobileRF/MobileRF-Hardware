@@ -1,0 +1,16 @@
+Rev C / 104 plated vias / drill 0.30480 mm / conservative aperture bounding boxes
+GTS openings 210, minimum hole edge clearance 0.0775 mm
+GBS openings 18, minimum hole edge clearance 0.2709 mm
+GTP openings 208, minimum hole edge clearance 0.1275 mm
+GND (23.400,10.100) -> (22.436,9.136) top gap 0.2207 mm
+GND (24.600,10.100) -> (25.564,9.136) top gap 0.2208 mm
+GND (23.400,11.300) -> (22.436,12.264) top gap 0.2207 mm
+GND (24.600,11.300) -> (25.564,12.264) top gap 0.2207 mm
+GND (26.350,18.250) -> (28.080,18.800) top gap 0.2769 mm
+GND (17.700,10.920) -> (17.490,10.540) top gap 0.1217 mm
+RF_MISO (21.130,11.630) -> (21.010,11.630) top gap 0.2468 mm
+RF_MOSI (22.250,13.230) -> (22.250,13.430) top gap 0.4726 mm
+RF_P 4.2506 mm
+RF_N 4.4272 mm
+DP 23.2154 mm
+DM 23.1715 mm

@@ -1,0 +1,123 @@
+{
+  "name": "MobileRF-RevC",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-29 14:32:45",
+  "updated_at": "2026-12-29 14:32:45",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "49x22 mm / two layers / top SMT",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "ddc45b3884716669",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "c97a2058e63123e1": {
+        "uuid": "c97a2058e63123e1",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "1a717e2cd08e4fd2": {
+        "uuid": "1a717e2cd08e4fd2",
+        "name": "Schematic1",
+        "board": "c97a2058e63123e1",
+        "source": "",
+        "version": "1798526036778",
+        "updateTime": 1798526036778
+      }
+    },
+    "sheets": {
+      "25ae4bd0741dbc3b": {
+        "uuid": "25ae4bd0741dbc3b",
+        "title": "P1",
+        "schematic_uuid": "1a717e2cd08e4fd2",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798526009542",
+        "updateTime": 1798526009542
+      },
+      "5ba3751c27f63812": {
+        "uuid": "5ba3751c27f63812",
+        "title": "P2",
+        "schematic_uuid": "1a717e2cd08e4fd2",
+        "zIndex": 2,
+        "source": "",
+        "version": "1798526036778",
+        "updateTime": 1798526036778
+      },
+      "105d6193694bd36d": {
+        "uuid": "105d6193694bd36d",
+        "title": "P3",
+        "schematic_uuid": "1a717e2cd08e4fd2",
+        "zIndex": 3,
+        "source": "",
+        "version": "1798526020784",
+        "updateTime": 1798526020784
+      },
+      "b8eacd6580c06667": {
+        "uuid": "b8eacd6580c06667",
+        "title": "P4",
+        "schematic_uuid": "1a717e2cd08e4fd2",
+        "zIndex": 4,
+        "source": "",
+        "version": "1798526023473",
+        "updateTime": 1798526023473
+      }
+    },
+    "pcbs": {
+      "9bd797383d443d95": {
+        "uuid": "9bd797383d443d95",
+        "title": "PCB1",
+        "board": "c97a2058e63123e1",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798530768193",
+        "updateTime": 1798530768193
+      }
+    },
+    "panels": {
+      "1e55047c902e0e38": {
+        "uuid": "1e55047c902e0e38",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "ddc45b3884716669",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}
